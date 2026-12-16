@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+.firebase/
+public/hosting.*.cache
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+rain_map.db
+gauge_photos/

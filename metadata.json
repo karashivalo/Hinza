@@ -1,0 +1,8 @@
+{
+  "name": "Remix Hyperlocal Rain Map",
+  "description": "Community rainfall monitoring map, gauge logbook, and historical chart for farmers across Rwanda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

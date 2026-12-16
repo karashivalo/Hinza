@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  function isOwner(userId) {
+    return request.auth != null && request.auth.uid == userId;
+  }
+
+  function validSharedReading(data) {
+    return data.keys().hasAll([
+        'address',
+        'latitude',
+        'longitude',
+        'rainfall_mm',
+        'recorded_at',
+        'phoneNumber'
+      ])
+      && data.keys().hasOnly([
+        'address',
+        'latitude',
+        'longitude',
+        'rainfall_mm',
+        'recorded_at',
+        'phoneNumber',
+        'email'
+      ])
+      && data.address is string
+      && data.address.size() <= 300
+      && data.latitude is number
+      && data.latitude >= -90
+      && data.latitude <= 90
+      && data.longitude is number
+      && data.longitude >= -180
+      && data.longitude <= 180
+      && data.rainfall_mm is number
+      && data.rainfall_mm >= 0
+      && data.rainfall_mm <= 500
+      && data.recorded_at is string
+      && data.recorded_at.size() <= 30
+      && data.phoneNumber is string
+      && data.phoneNumber.size() >= 7
+      && data.phoneNumber.size() <= 25
+      && (!('email' in data) ||
+        (data.email is string
+          && data.email.size() >= 3
+          && data.email.size() <= 254));
+  }
+
+  match /databases/{database}/documents {
+    match /{path=**}/sharedReadings/{readingId} {
+      allow read: if true;
+    }
+
+    match /users/{userId}/privateData/{path=**} {
+      allow read, write: if isOwner(userId);
+    }
+
+    match /users/{userId}/sharedReadings/{readingId} {
+      allow create, update: if isOwner(userId)
+        && validSharedReading(request.resource.data);
+
+      allow delete: if isOwner(userId);
+    }
+  }
+}
