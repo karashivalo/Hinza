@@ -101,7 +101,7 @@ const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY ?? '';
 export default function App() {
   const isOnline = useOnlineStatus();
   const { canInstall, isInstalled, hasNativePrompt, promptInstall } = usePWAInstall();
-  const [screen, setScreen] = useState<ActiveScreen>('map');
+  const [screen, setScreen] = useState<ActiveScreen>('intro');
   const [quotaExceeded, setQuotaExceeded] = useState(false);
   const [installError, setInstallError] = useState(false);
   const [language, setLanguage] = useState<Language>(() => {
@@ -620,7 +620,7 @@ export default function App() {
 
   if (authLoading) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] p-6">
+      <main className="page-photo min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] p-6">
         <p role="status" className="text-sm font-bold text-[var(--text-muted)]">
           {t.account.loading}
         </p>
@@ -630,7 +630,7 @@ export default function App() {
 
   if (sharingUser && !cloudReady) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] p-6">
+      <main className="page-photo min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] p-6">
         <section className="w-full max-w-lg rounded-3xl border border-[var(--border-card)] bg-[var(--bg-card)] p-7 shadow-lg sm:p-10">
           <p role="status" className="text-sm font-bold text-[var(--text-main)]">
             {t.account.loadingData}
@@ -671,15 +671,7 @@ export default function App() {
       language={language === 'rw' ? 'rw' : 'en'}
       region="RW"
     >
-      <div
-        className={`min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-main)] ${
-          screen === 'intro' || screen === 'guide' || screen === 'advice' || screen === 'water'
-            ? 'page-photo page-photo--rain'
-            : screen === 'add' || screen === 'history' || screen === 'diary' || screen === 'impact'
-              ? 'page-photo page-photo--farm'
-              : ''
-        }`}
-      >
+      <div className="page-photo min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-main)]">
         {quotaExceeded && (
           <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
             <span>

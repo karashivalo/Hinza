@@ -40,45 +40,24 @@
   }
 
   .page-photo {
+    background-image:
+      linear-gradient(rgba(246, 250, 248, 0.84), rgba(246, 250, 248, 0.84)),
+      url("./assets/images/mountain-landscape.jpg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
   }
 
-  .page-photo--rain {
-    background-image:
-      linear-gradient(rgba(246, 250, 248, 0.84), rgba(246, 250, 248, 0.84)),
-      url("./assets/images/mountain-landscape.jpg");
-  }
-
-  .page-photo--farm {
-    background-image:
-      linear-gradient(rgba(246, 250, 248, 0.84), rgba(246, 250, 248, 0.84)),
-      url("./assets/images/mountain-lake.jpg");
-  }
-
-  html.sunlight .page-photo--rain {
+  html.sunlight .page-photo {
     background-image:
       linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.86)),
       url("./assets/images/mountain-landscape.jpg");
   }
 
-  html.sunlight .page-photo--farm {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.86)),
-      url("./assets/images/mountain-lake.jpg");
-  }
-
-  html.dark .page-photo--rain {
+  html.dark .page-photo {
     background-image:
       linear-gradient(rgba(11, 22, 32, 0.88), rgba(11, 22, 32, 0.88)),
       url("./assets/images/mountain-landscape.jpg");
-  }
-
-  html.dark .page-photo--farm {
-    background-image:
-      linear-gradient(rgba(11, 22, 32, 0.88), rgba(11, 22, 32, 0.88)),
-      url("./assets/images/mountain-lake.jpg");
   }
 
   @media (max-width: 767px) {

@@ -302,6 +302,8 @@ export function RainMapScreen({
       zoom,
       minZoom: 6,
       maxZoom: 18,
+      dragging: !L.Browser.mobile,
+      scrollWheelZoom: false,
     });
     maplibreGL({ style: MAP_STYLE_URL }).addTo(map);
     L.control
@@ -785,7 +787,7 @@ export function RainMapScreen({
                 onCameraChanged={handleCameraChange}
                 mapId="DEMO_MAP_ID"
                 colorScheme={displayTheme === 'dark' ? ColorScheme.DARK : ColorScheme.LIGHT}
-                gestureHandling="greedy"
+                gestureHandling="cooperative"
                 minZoom={7}
                 maxZoom={17}
                 streetViewControl={false}

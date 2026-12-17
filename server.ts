@@ -32,7 +32,11 @@ function rewriteOpenFreeMapUrls(value: unknown): unknown {
     try {
       const url = new URL(value);
       if (url.origin === OPEN_FREE_MAP_ORIGIN) {
-        return `/map-assets${url.pathname}${url.search}${url.hash}`;
+        const pathAndQuery = `${url.pathname}${url.search}${url.hash}`.replace(
+          /%7B/gi,
+          '{'
+        ).replace(/%7D/gi, '}');
+        return `/map-assets${pathAndQuery}`;
       }
     } catch {
       return value;
