@@ -1,6 +1,6 @@
-# Hyperlocal Rain Map — Python & Streamlit Version
+# RainVest 🌳 — Python & Streamlit Version
 
-This folder contains the simple **Python + Streamlit + Folium + SQLite** version of Hyperlocal Rain Map, written with clear comments for secondary school students.
+This folder contains the simple **Python + Streamlit + Folium + SQLite** version of RainVest, written with clear comments for secondary school students.
 
 ## How Each File Works
 

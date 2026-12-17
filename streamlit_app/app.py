@@ -20,15 +20,15 @@ import database
 
 # 1. Configure the page title and layout
 st.set_page_config(
-    page_title="Hyperlocal Rain Map · Rwanda",
-    page_icon="🌧️",
+    page_title="RainVest 🌳",
+    page_icon="🌳",
     layout="wide",
 )
 
 # 2. Make sure the SQLite database and sample Rwanda data are ready
 database.init_db()
 
-st.title("Hyperlocal Rain Map")
+st.title("RainVest 🌳")
 st.caption("Community rainfall tracking across Rwanda — simple field readings, live map, and history.")
 
 # Load all gauges from SQLite so every screen can use them

@@ -1,5 +1,5 @@
 """
-database.py — Simple SQLite storage for Hyperlocal Rain Map (Rwanda)
+database.py — Simple SQLite storage for RainVest (Rwanda)
 
 This file handles all database tasks:
 1. Creating the SQLite database file (rain_map.db)

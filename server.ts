@@ -531,7 +531,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Hyperlocal Rain Map server running on http://localhost:${PORT}`);
+    console.log(`RainVest 🌳 server running on http://localhost:${PORT}`);
   });
 }
 

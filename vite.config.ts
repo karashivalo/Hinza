@@ -47,8 +47,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'Hyperlocal Rain Map',
-          short_name: 'Imvura Map',
+          name: 'RainVest 🌳',
+          short_name: 'RainVest 🌳',
           description: 'Personal rainfall map and farming advice for Rwanda.',
           theme_color: '#0B5C8E',
           background_color: '#F6FAF8',

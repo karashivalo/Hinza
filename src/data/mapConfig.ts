@@ -1,4 +1,4 @@
-export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
+export const MAP_STYLE_URL = '/map-assets/styles/liberty';
 export const MAP_ASSET_PREFIX = '/map-assets/';
 
 export const MAP_DEFAULTS = {
@@ -7,7 +7,7 @@ export const MAP_DEFAULTS = {
   districtZoom: 11,
   minZoom: 6,
   maxZoom: 18,
-  appAttributionPrefix: 'Imvura Map',
+  appAttributionPrefix: 'RainVest 🌳',
 };
 
 export const MAP_OFFLINE_CONFIG = {

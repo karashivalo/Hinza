@@ -471,7 +471,7 @@ export interface Translations {
 
 export const TRANSLATIONS: Record<Language, Translations> = {
   en: {
-    appTitle: 'Hyperlocal Rain Map',
+    appTitle: 'RainVest 🌳',
     metaDescription:
       'Community rainfall monitoring map, gauge logbook, and historical chart for farmers across Rwanda.',
     account: {
@@ -1081,12 +1081,12 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       actionError: 'The Google Drive action failed. Please try again.',
     },
     footer: {
-      tagline: 'Hyperlocal Rain Map · Personal rainfall logbook for Rwanda farmers',
+      tagline: 'RainVest 🌳 · Personal rainfall logbook for Rwanda farmers',
       storageNote: 'Your personal records sync to your private Google account',
     },
   },
   rw: {
-    appTitle: 'Ikarita y’Imvura',
+    appTitle: 'RainVest 🌳',
     metaDescription:
       'Ikarita ikurikirana imvura, igitabo cy’ibipimo n’imbonerahamwe y’amateka y’imvura ku bahinzi bo mu Rwanda.',
     account: {

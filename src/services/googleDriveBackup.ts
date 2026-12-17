@@ -141,7 +141,7 @@ export async function createBackupFile(
   const metadata = {
     name: DRIVE_BACKUP_FILENAME,
     mimeType: 'application/json',
-    description: 'Private rainfall gauge readings backup from Hyperlocal Rain Map',
+    description: 'Private rainfall gauge readings backup from RainVest',
     appProperties: {
       [DRIVE_APP_KEY]: DRIVE_APP_VALUE,
       kind: 'backup-json',
@@ -246,7 +246,7 @@ export async function exportCsvToDrive(
   const metadata = {
     name: fileName,
     mimeType: 'text/csv',
-    description: 'Personal rainfall logbook exported from Hyperlocal Rain Map',
+    description: 'Personal rainfall logbook exported from RainVest',
     appProperties: {
       [DRIVE_APP_KEY]: DRIVE_APP_VALUE,
       kind: 'export-csv',
@@ -292,7 +292,7 @@ export async function downloadAndValidateBackup(
 
   const raw = (await res.json()) as Partial<RainMapBackupPayload>;
   if (!raw || !Array.isArray(raw.readings) || !raw.profile) {
-    throw new Error('This file is not a valid Hyperlocal Rain Map backup.');
+    throw new Error('This file is not a valid RainVest backup.');
   }
 
   const validProfileLoc = findDistrictLocation(
