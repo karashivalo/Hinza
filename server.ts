@@ -25,9 +25,9 @@ const app = express();
 app.use(express.json({ limit: '2mb' }));
 
 const OPEN_FREE_MAP_ORIGIN = 'https://tiles.openfreemap.org';
-const MAP_PROXY_USER_AGENT = `ImvuraRainMap/1.0 (+${process.env.APP_URL || `http://localhost:${PORT}`})`;
+const MAP_PROXY_USER_AGENT = `RainVest/1.0 (+${process.env.APP_URL || `http://localhost:${PORT}`})`;
 
-function rewriteOpenFreeMapUrls(value: unknown): unknown {
+function rewriteOpenFreeMapUrls(value: unknown, appOrigin: string): unknown {
   if (typeof value === 'string') {
     try {
       const url = new URL(value);
@@ -36,7 +36,7 @@ function rewriteOpenFreeMapUrls(value: unknown): unknown {
           /%7B/gi,
           '{'
         ).replace(/%7D/gi, '}');
-        return `/map-assets${pathAndQuery}`;
+        return new URL(`/map-assets${pathAndQuery}`, appOrigin).toString();
       }
     } catch {
       return value;
@@ -44,11 +44,14 @@ function rewriteOpenFreeMapUrls(value: unknown): unknown {
     return value;
   }
   if (Array.isArray(value)) {
-    return value.map(rewriteOpenFreeMapUrls);
+    return value.map((child) => rewriteOpenFreeMapUrls(child, appOrigin));
   }
   if (value && typeof value === 'object') {
     return Object.fromEntries(
-      Object.entries(value).map(([key, child]) => [key, rewriteOpenFreeMapUrls(child)])
+      Object.entries(value).map(([key, child]) => [
+        key,
+        rewriteOpenFreeMapUrls(child, appOrigin),
+      ])
     );
   }
   return value;
@@ -88,7 +91,9 @@ app.get('/map-assets/*', async (req: Request, res: Response) => {
     }
 
     if (upstream.headers.get('content-type')?.includes('json')) {
-      const body = rewriteOpenFreeMapUrls(await upstream.json());
+      const appOrigin =
+        process.env.APP_URL || `${req.protocol}://${req.get('host')}`;
+      const body = rewriteOpenFreeMapUrls(await upstream.json(), appOrigin);
       res.status(upstream.status).json(body);
       return;
     }
